@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator</title>
+  </head>
+  <body>
+    <script>
+      // container utama supaya ketengah
+      let container = document.createElement("div");
+      container.style.display = "flex";
+      container.style.flexDirection = "column";
+      container.style.alignItems = "center";
+      container.style.justifyContent = "center";
+      container.style.height = "100vh"; // tinggi layar penuh
+      container.style.gap = "10px";
+      document.body.append(container);
+
+      // input kalkulator
+      let input = document.createElement("input");
+      input.setAttribute("type", "text");
+      input.setAttribute("readonly", true);
+      input.style.width = "230px";
+      input.style.height = "50px";
+      input.style.backgroundColor = "grey";
+      input.style.border = "none";
+      input.style.fontSize = "20px";
+      input.style.textAlign = "right";
+      input.style.color = "white";
+      input.defaultValue = "0";
+      container.append(input);
+
+      // grid tombol
+      let bungkus = document.createElement("div");
+      bungkus.style.display = "grid";
+      bungkus.style.gridTemplateColumns = "repeat(4, 50px)";
+      bungkus.style.gridTemplateRows = "repeat(5, 50px)";
+      bungkus.style.gap = "5px";
+      bungkus.style.padding = "10px";
+      bungkus.style.borderRadius = "10px";
+      bungkus.style.backgroundColor = "pink";
+      container.append(bungkus);
+
+      let btns = [
+        "C",
+        "+/-",
+        "%",
+        "/",
+        "7",
+        "8",
+        "9",
+        "X",
+        "4",
+        "5",
+        "6",
+        "-",
+        "1",
+        "2",
+        "3",
+        "+",
+        "0",
+        ".",
+        "=",
+      ];
+
+      let currentValue = "";
+
+      btns.forEach((btn) => {
+        let isi = document.createElement("button");
+        isi.textContent = btn;
+        isi.style.cursor = "pointer";
+        isi.style.borderRadius = "10px";
+
+        // hover
+        isi.addEventListener("mouseenter", () => {
+          isi.style.backgroundColor = "lightblue";
+          isi.style.color = "white";
+        });
+        isi.addEventListener("mouseleave", () => {
+          isi.style.backgroundColor = "";
+          isi.style.color = "";
+        });
+
+        // klik
+        isi.addEventListener("click", () => {
+          if (btn === "C") {
+            currentValue = "0";
+          } else if (btn === "=") {
+            currentValue = eval(currentValue.replace(/X/g, "*"));
+          } else if (btn === "+/-") {
+            if (currentValue) {
+              currentValue = String(-parseFloat(currentValue));
+            }
+          } else {
+            currentValue += btn;
+          }
+          input.value = currentValue;
+        });
+
+        bungkus.append(isi);
+
+        if (btn === "=") {
+          isi.style.gridColumn = "span 2"; // "=" lebih lebar
+        }
+      });
+    </script>
+  </body>
+</html>
